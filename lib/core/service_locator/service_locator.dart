@@ -1,6 +1,7 @@
 import 'package:api_integrations/core/network/dio_client.dart';
 import 'package:api_integrations/services/comment_services.dart';
 import 'package:api_integrations/services/post_services.dart';
+import 'package:api_integrations/services/product_services.dart';
 import 'package:api_integrations/services/todo_services.dart';
 import 'package:api_integrations/services/user_services.dart';
 import 'package:get_it/get_it.dart';
@@ -28,4 +29,13 @@ Future<void> setupServices() async {
   // comments
   final commentService = CommentService(sl<DioClient>());
   sl.registerSingleton<CommentService>(commentService);
+
+
+  // Product api and services
+  final productApi = ProductApi();
+  sl.registerSingleton<ProductApi>(productApi);
+  final productService = ProductService(sl<ProductApi>());
+  sl.registerSingleton<ProductService>(productService);
+
+  
 }

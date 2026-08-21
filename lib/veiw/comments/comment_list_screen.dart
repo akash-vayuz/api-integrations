@@ -85,61 +85,61 @@ class _CommentListScreenState
                   physics:
                       const AlwaysScrollableScrollPhysics(),
                   slivers: [
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding:
-                            const EdgeInsets.fromLTRB(
-                          16,
-                          16,
-                          16,
-                          8,
-                        ),
-                        child: TextField(
-                          controller: _searchController,
-                          decoration:
-                              InputDecoration(
-                            hintText:
-                                'Search comments...',
-                            prefixIcon: const Icon(
-                              Icons.search_rounded,
-                            ),
-                            suffixIcon:
-                                _searchQuery.isNotEmpty
-                                    ? IconButton(
-                                        onPressed: () {
-                                          _searchController
-                                              .clear();
-                                        },
-                                        icon: const Icon(
-                                          Icons
-                                              .close_rounded,
-                                        ),
-                                      )
-                                    : null,
-                          ),
-                        ),
-                      ),
-                    ),
+                    // SliverToBoxAdapter(
+                    //   child: Padding(
+                    //     padding:
+                    //         const EdgeInsets.fromLTRB(
+                    //       16,
+                    //       16,
+                    //       16,
+                    //       8,
+                    //     ),
+                    //     child: TextField(
+                    //       controller: _searchController,
+                    //       decoration:
+                    //           InputDecoration(
+                    //         hintText:
+                    //             'Search comments...',
+                    //         prefixIcon: const Icon(
+                    //           Icons.search_rounded,
+                    //         ),
+                    //         suffixIcon:
+                    //             _searchQuery.isNotEmpty
+                    //                 ? IconButton(
+                    //                     onPressed: () {
+                    //                       _searchController
+                    //                           .clear();
+                    //                     },
+                    //                     icon: const Icon(
+                    //                       Icons
+                    //                           .close_rounded,
+                    //                     ),
+                    //                   )
+                    //                 : null,
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ),
 
-                    SliverToBoxAdapter(
-                      child: Padding(
-                        padding:
-                            const EdgeInsets.fromLTRB(
-                          16,
-                          8,
-                          16,
-                          12,
-                        ),
-                        child: Text(
-                          '${comments.length} comments',
-                          style: const TextStyle(
-                            color: Colors.grey,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
+                    // SliverToBoxAdapter(
+                    //   child: Padding(
+                    //     padding:
+                    //         const EdgeInsets.fromLTRB(
+                    //       16,
+                    //       8,
+                    //       16,
+                    //       12,
+                    //     ),
+                    //     child: Text(
+                    //       '${comments.length} comments',
+                    //       style: const TextStyle(
+                    //         color: Colors.grey,
+                    //         fontSize: 13,
+                    //         fontWeight: FontWeight.w600,
+                    //       ),
+                    //     ),
+                    //   ),
+                    // ),
 
                     if (comments.isEmpty)
                       const SliverFillRemaining(

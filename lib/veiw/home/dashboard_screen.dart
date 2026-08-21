@@ -1,5 +1,6 @@
 import 'package:api_integrations/veiw/comments/comment_list_screen.dart';
 import 'package:api_integrations/veiw/posts/post_list_screen.dart';
+import 'package:api_integrations/veiw/products/product_list_screen.dart';
 import 'package:api_integrations/veiw/todo/todo_list_screen.dart';
 import 'package:api_integrations/veiw/users/user_list_screen.dart';
 import 'package:flutter/material.dart';
@@ -37,6 +38,13 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
+  void _openProducts(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const ProductListScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -58,9 +66,9 @@ class DashboardScreen extends StatelessWidget {
 
                 const SizedBox(height: 24),
 
-                const _OverviewSection(),
+                // const _OverviewSection(),
 
-                const SizedBox(height: 28),
+                // const SizedBox(height: 28),
 
                 _SectionHeader(
                   title: 'Resources',
@@ -74,15 +82,16 @@ class DashboardScreen extends StatelessWidget {
                   onUsertap: () => _openUsers(context),
                   onTodoTap: () => _openTodos(context),
                   onCommentTap: () => _openComments(context),
+                  onProductTap: () => _openProducts(context),
                 ),
 
                 const SizedBox(height: 28),
 
-                const _QuickActionsSection(),
+                // const _QuickActionsSection(),
 
-                const SizedBox(height: 24),
+                // const SizedBox(height: 24),
 
-                const _ApiInfoCard(),
+                // const _ApiInfoCard(),
               ],
             ),
           ),
@@ -304,12 +313,14 @@ class _ResourceGrid extends StatelessWidget {
   final VoidCallback onUsertap;
   final VoidCallback onCommentTap;
   final VoidCallback onTodoTap;
+  final VoidCallback onProductTap;
 
   const _ResourceGrid({
     required this.onPostsTap,
     required this.onCommentTap,
     required this.onUsertap,
     required this.onTodoTap,
+    required this.onProductTap,
   });
 
   @override
@@ -339,15 +350,15 @@ class _ResourceGrid extends StatelessWidget {
               count: '500',
               icon: Icons.chat_bubble_outline_rounded,
               color: AppTheme.commentColor,
-              onTap: onCommentTap ,
+              onTap: onCommentTap,
             ),
 
             _ResourceCard(
-              title: 'Albums',
+              title: 'Products',
               count: '100',
-              icon: Icons.folder_outlined,
+              icon: Icons.shopping_basket_rounded,
               color: AppTheme.albumColor,
-              onTap: () {},
+              onTap: onProductTap,
             ),
 
             _ResourceCard(
