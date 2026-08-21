@@ -1,4 +1,5 @@
 import 'package:api_integrations/core/network/dio_client.dart';
+import 'package:api_integrations/services/comment_services.dart';
 import 'package:api_integrations/services/post_services.dart';
 import 'package:api_integrations/services/todo_services.dart';
 import 'package:api_integrations/services/user_services.dart';
@@ -23,4 +24,8 @@ Future<void> setupServices() async {
   // Todo
   final todoService = TodoService(sl<DioClient>());
   sl.registerSingleton<TodoService>(todoService);
+
+  // comments
+  final commentService = CommentService(sl<DioClient>());
+  sl.registerSingleton<CommentService>(commentService);
 }

@@ -1,3 +1,4 @@
+import 'package:api_integrations/veiw/comments/comment_list_screen.dart';
 import 'package:api_integrations/veiw/posts/post_list_screen.dart';
 import 'package:api_integrations/veiw/todo/todo_list_screen.dart';
 import 'package:api_integrations/veiw/users/user_list_screen.dart';
@@ -26,6 +27,13 @@ class DashboardScreen extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => const TodoListScreen()),
+    );
+  }
+
+  void _openComments(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const CommentListScreen()),
     );
   }
 
@@ -65,6 +73,7 @@ class DashboardScreen extends StatelessWidget {
                   onPostsTap: () => _openPosts(context),
                   onUsertap: () => _openUsers(context),
                   onTodoTap: () => _openTodos(context),
+                  onCommentTap: () => _openComments(context),
                 ),
 
                 const SizedBox(height: 28),
@@ -293,10 +302,12 @@ class _SectionHeader extends StatelessWidget {
 class _ResourceGrid extends StatelessWidget {
   final VoidCallback onPostsTap;
   final VoidCallback onUsertap;
+  final VoidCallback onCommentTap;
   final VoidCallback onTodoTap;
 
   const _ResourceGrid({
     required this.onPostsTap,
+    required this.onCommentTap,
     required this.onUsertap,
     required this.onTodoTap,
   });
@@ -328,7 +339,7 @@ class _ResourceGrid extends StatelessWidget {
               count: '500',
               icon: Icons.chat_bubble_outline_rounded,
               color: AppTheme.commentColor,
-              onTap: () {},
+              onTap: onCommentTap ,
             ),
 
             _ResourceCard(
