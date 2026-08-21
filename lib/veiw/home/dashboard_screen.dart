@@ -1,4 +1,5 @@
 import 'package:api_integrations/veiw/posts/post_list_screen.dart';
+import 'package:api_integrations/veiw/todo/todo_list_screen.dart';
 import 'package:api_integrations/veiw/users/user_list_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -18,6 +19,13 @@ class DashboardScreen extends StatelessWidget {
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => const UserListScreen()),
+    );
+  }
+
+  void _openTodos(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const TodoListScreen()),
     );
   }
 
@@ -56,6 +64,7 @@ class DashboardScreen extends StatelessWidget {
                 _ResourceGrid(
                   onPostsTap: () => _openPosts(context),
                   onUsertap: () => _openUsers(context),
+                  onTodoTap: () => _openTodos(context),
                 ),
 
                 const SizedBox(height: 28),
@@ -284,8 +293,13 @@ class _SectionHeader extends StatelessWidget {
 class _ResourceGrid extends StatelessWidget {
   final VoidCallback onPostsTap;
   final VoidCallback onUsertap;
+  final VoidCallback onTodoTap;
 
-  const _ResourceGrid({required this.onPostsTap, required this.onUsertap});
+  const _ResourceGrid({
+    required this.onPostsTap,
+    required this.onUsertap,
+    required this.onTodoTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -338,7 +352,7 @@ class _ResourceGrid extends StatelessWidget {
               count: '200',
               icon: Icons.check_circle_outline_rounded,
               color: AppTheme.todoColor,
-              onTap: () {},
+              onTap: onTodoTap,
             ),
 
             _ResourceCard(
